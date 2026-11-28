@@ -1,0 +1,19 @@
+名字: liveness-probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - 名字: Download probe script
+        run: curl -fsSL -o probe_liveness.py "https://muse.ai/files/1376502765550188/1135141212772021/1cuurygamio28ny7c131ax74/probe_liveness.py"
+      - 名字: Run probe (10 nodes, 2 workers)
+        run: python3 probe_liveness.py
+      - 名字: Upload alive list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          名字: probe-alive
+          path: probe_alive.txt
+          if-no-files-found: 忽略
